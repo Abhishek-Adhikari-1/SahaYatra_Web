@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "../components/brand/splash-screen.css";
 
 @custom-variant dark (&:where(.dark, .dark *));
 
@@ -48,7 +49,11 @@
   --color-btn-drop: rgb(0 0 0 / 0.4);
   --color-btn-sheen: rgb(255 255 255 / 0.2);
   --color-destructive-edge: #f61418;
-  --color-destructive-hover: color-mix(in oklab, var(--color-destructive) 85%, black);
+  --color-destructive-hover: color-mix(
+    in oklab,
+    var(--color-destructive) 85%,
+    black
+  );
   --color-destructive-top: #fd4b4e;
 }
 

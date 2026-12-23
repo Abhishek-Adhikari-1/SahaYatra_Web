@@ -98,7 +98,7 @@ export const LOOP_REPEAT_DELAY = {
 /** Wrap a transition so it repeats forever with the given rest between runs. */
 export const loopTransition = <T extends object>(
   transition: T,
-  repeatDelay = 0
+  repeatDelay = 0,
 ) => ({
   ...transition,
   repeat: Number.POSITIVE_INFINITY,
@@ -120,7 +120,7 @@ interface LoopInViewOptions {
  */
 export const useLoopInView = (
   ref: RefObject<Element | null>,
-  { observeParent = false }: LoopInViewOptions = {}
+  { observeParent = false }: LoopInViewOptions = {},
 ): boolean => {
   const [inView, setInView] = useState(true);
 

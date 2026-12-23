@@ -2,7 +2,11 @@
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { type ReactNode, useEffect, useRef, useState } from "react";
-import { DURATION, DURATION_INSTANT, EASE_OUT } from "@/components/smoothui/lib/animation";
+import {
+  DURATION,
+  DURATION_INSTANT,
+  EASE_OUT,
+} from "@/components/smoothui/lib/animation";
 
 export interface FieldTraceProps {
   children: ReactNode;

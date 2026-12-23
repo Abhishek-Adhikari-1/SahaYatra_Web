@@ -22,7 +22,8 @@ export async function login(credentials: LoginFormValues) {
 
   if (!response.ok) {
     return {
-      error: errorMessages[response.status] ?? "Sign-in failed. Please try again.",
+      error:
+        errorMessages[response.status] ?? "Sign-in failed. Please try again.",
     };
   }
 

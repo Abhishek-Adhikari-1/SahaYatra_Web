@@ -5,7 +5,10 @@
   height: var(--toast-frontmost-height, auto);
   transform-origin: top center;
   scale: calc(1 - var(--toast-index) * 0.05);
-  transition: bottom 220ms ease-out, scale 220ms ease-out, height 220ms ease-out;
+  transition:
+    bottom 220ms ease-out,
+    scale 220ms ease-out,
+    height 220ms ease-out;
 }
 
 .card[data-expanded] {
@@ -52,7 +55,9 @@
   overflow: visible;
   pointer-events: none;
   color: var(--color-muted-foreground);
-  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 30%, transparent));
+  filter: drop-shadow(
+    0 0 3px color-mix(in srgb, currentColor 30%, transparent)
+  );
 }
 
 .timer rect {

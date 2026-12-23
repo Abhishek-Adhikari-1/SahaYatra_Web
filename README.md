@@ -5,6 +5,7 @@ SahaYatra (सहयात्रा - "Journey Together") Web is the central com
 The dashboard eliminates the need for complex spreadsheets by providing a visual, click-to-build route creator, precise geofence configuration, and a live operational map that updates in real-time via Server-Sent Events (SSE).
 
 ## Key Features
+
 - **Interactive Route Builder:** Click-to-add waypoints on MapLibre GL JS to draw exact bus paths, with drag-and-drop editing for fine-tuning.
 - **Advanced Geofence Management:** Add stops along routes and configure precise arrival/approach radii, including per-student geofence overrides for maximum notification accuracy.
 - **Live Fleet Monitoring:** A real-time map displaying all active buses, color-coded by operational status (moving, stopped, alert), powered by low-latency SSE streams from the backend.
@@ -13,6 +14,7 @@ The dashboard eliminates the need for complex spreadsheets by providing a visual
 - **Centralized Alert Center:** Real-time feed for system-generated alerts (e.g., speeding, route deviation, offline buses) with quick acknowledgment workflows.
 
 ## Tech Stack
+
 - **Framework:** Next.js 14+ (App Router)
 - **UI/UX:** Tailwind CSS, Shadcn UI
 - **Maps:** MapLibre GL JS
@@ -21,5 +23,6 @@ The dashboard eliminates the need for complex spreadsheets by providing a visual
 - **Forms & Validation:** React Hook Form, Zod
 
 ### Part of the SahaYatra Ecosystem
+
 - 📱 [Mobile App (Flutter)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Flutter.git)
 - ⚙️ [Backend API (NestJS)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Backend.git)

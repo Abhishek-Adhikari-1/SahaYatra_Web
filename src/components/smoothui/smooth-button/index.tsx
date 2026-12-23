@@ -89,7 +89,7 @@ const smoothButtonVariants = cva(
           "bg-[var(--btn,var(--color-foreground))] text-[var(--btn-fg,var(--color-background))] shadow-xs hover:bg-[var(--btn-hover,var(--color-smooth-900))]",
       },
     },
-  }
+  },
 );
 
 export type SmoothButtonProps = Omit<
@@ -194,15 +194,19 @@ function SmoothButton({
   }, [forcePress, shouldReduceMotion]);
 
   const classes = cn(
-    smoothButtonVariants({ className, color, shape, size, variant })
+    smoothButtonVariants({ className, color, shape, size, variant }),
   );
   const variantName = variant ?? "default";
-  const childRef = asChild && isValidElement<{ ref?: Ref<HTMLButtonElement> }>(children)
-    ? children.props.ref
-    : undefined;
-  const setRefs = useCallback((node: HTMLButtonElement | null) => {
-    mergeRefs(ref, childRef, localRef)(node);
-  }, [ref, childRef]);
+  const childRef =
+    asChild && isValidElement<{ ref?: Ref<HTMLButtonElement> }>(children)
+      ? children.props.ref
+      : undefined;
+  const setRefs = useCallback(
+    (node: HTMLButtonElement | null) => {
+      mergeRefs(ref, childRef, localRef)(node);
+    },
+    [ref, childRef],
+  );
 
   // asChild defers all rendering to the consumer's element — slots/loading
   // are not injected (single-child contract, Slot-compatible).
@@ -224,7 +228,6 @@ function SmoothButton({
     } as never);
   }
 
-
   return (
     <button
       aria-busy={loading || undefined}
@@ -240,7 +243,7 @@ function SmoothButton({
       <span
         className={cn(
           "inline-flex items-center justify-center gap-[inherit] transition-opacity duration-150 ease-out motion-reduce:transition-none",
-          loading && "opacity-0"
+          loading && "opacity-0",
         )}
       >
         {prefix}

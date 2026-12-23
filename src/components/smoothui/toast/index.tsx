@@ -11,17 +11,16 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
+import {
+  useSyncExternalStore,
+  type ComponentProps,
+  type ReactNode,
+} from "react";
 import { SPRING_DEFAULT } from "@/components/smoothui/lib/animation";
 import styles from "./toast.module.css";
 
 export type ToastKind =
-  | "default"
-  | "success"
-  | "error"
-  | "warning"
-  | "info"
-  | "loading";
+  "default" | "success" | "error" | "warning" | "info" | "loading";
 
 export interface ToastOptions {
   /** Extra props for the action button, e.g. `{ children: "Undo", onClick }` */
@@ -273,7 +272,11 @@ function subscribeToFocus(update: () => void) {
 }
 
 /** Renders every active toast from the nearest provider. */
-export const ToastList = ({ timeout = DEFAULT_TIMEOUT }: { timeout?: number }) => {
+export const ToastList = ({
+  timeout = DEFAULT_TIMEOUT,
+}: {
+  timeout?: number;
+}) => {
   const focused = useSyncExternalStore(
     subscribeToFocus,
     () => document.hasFocus(),
