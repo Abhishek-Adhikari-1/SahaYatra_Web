@@ -13,17 +13,9 @@ export default function LoginPage() {
       </div>
 
       <section className="w-full max-w-96 rounded-2xl border border-foreground/5 bg-card text-card-foreground shadow-sm">
-        <header className="p-5">
-          <div className="mb-5">
-            <BrandLogo />
-          </div>
-          <h1 className="text-2xl font-semibold tracking-tight">Sign in</h1>
-
-          <p className="mt-1 text-sm leading-5 text-muted-foreground">
-            Use the email and password you used to sign up.
-          </p>
-
-        </header>
+        <div className="p-5">
+          <BrandLogo />
+        </div>
         <LoginForm />
       </section>
     </main>

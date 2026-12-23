@@ -4,10 +4,30 @@ export const loginSchema = z.object({
   email: z
     .string()
     .trim()
+    .max(254, "Email must be at most 254 characters.")
     .min(1, "Enter your email address.")
     .pipe(z.email("Enter a valid email address.")),
 
-  password: z.string().min(1, "Enter your password."),
+  password: z
+    .string()
+    .min(1, "Enter your password.")
+    .refine((value) => Array.from(value).length <= 200, {
+      message: "Password must be at most 200 characters.",
+    }),
 });
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
+
+export const loginResponseSchema = z.object({
+  statusCode: z.literal(200),
+  data: z.object({
+    expiresIn: z.number(),
+    user: z.object({
+      id: z.string(),
+      name: z.string(),
+      email: z.string(),
+      role: z.string(),
+      schoolId: z.string().optional(),
+    }),
+  }),
+});

@@ -2,7 +2,9 @@ import "./src/lib/env/client";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  redirects() {
+    return [{ source: "/", destination: "/login", permanent: false }];
+  },
   cacheComponents: true,
   experimental: {
     agentUpgrade: "security",
