@@ -28,7 +28,7 @@ export function scanPage(page: HTMLElement) {
   // Finish layout reads before starting any clip animations.
   for (const element of page.querySelectorAll(`${containers},${content}`)) {
     if (
-      element.closest("[data-scan-skip]") ||
+      element.closest("[data-scan-skip], [data-scan-skip-hide]") ||
       element.parentElement?.closest(content)
     )
       continue;
@@ -93,8 +93,10 @@ export function scanPage(page: HTMLElement) {
   );
 
   const controller = new AbortController();
+  page.setAttribute("data-scan-active", "");
   let frame = 0;
   function stop() {
+    page.removeAttribute("data-scan-active");
     controller.abort();
     cancelAnimationFrame(frame);
     targets.forEach(({ animation }) => animation.cancel());

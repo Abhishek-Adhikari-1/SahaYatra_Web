@@ -29,6 +29,7 @@ export function ThemeSwitcher() {
     <div
       role="group"
       aria-label="Color theme"
+      data-scan-container
       className="inline-flex rounded-full border bg-muted p-1"
     >
       {options.map(({ value, label, icon: Icon }) => (
@@ -42,6 +43,7 @@ export function ThemeSwitcher() {
           aria-label={label}
           aria-pressed={theme === value}
           onClick={() => setTheme(value)}
+          data-scan-skip
           className="text-muted-foreground hover:text-foreground aria-pressed:bg-background aria-pressed:text-foreground aria-pressed:shadow-sm"
         >
           <Icon aria-hidden />

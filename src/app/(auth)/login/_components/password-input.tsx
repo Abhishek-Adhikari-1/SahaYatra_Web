@@ -21,6 +21,7 @@ export function PasswordInput(props: Omit<FieldControlProps, "type">) {
 
       <button
         type="button"
+        data-scan-skip-hide
         aria-label={visible ? "Hide password" : "Show password"}
         onClick={() => setVisible((current) => !current)}
         className="absolute inset-y-0 right-0 grid w-10 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-ring"

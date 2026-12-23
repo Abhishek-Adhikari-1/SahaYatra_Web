@@ -99,6 +99,11 @@
   }
 }
 
+[data-scan-active] [data-scan-skip-hide],
+[data-scan-active] [data-scan-skip-hide] * {
+  visibility: hidden !important;
+}
+
 @utility focus-ring {
   &:focus-visible {
     @apply ring-[3px] ring-ring/80;
