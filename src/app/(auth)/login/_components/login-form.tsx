@@ -14,16 +14,16 @@ export function LoginForm() {
   const { register, errors, onSubmit } = useLoginForm();
 
   return (
-    <FieldTrace targets={Object.keys(errors)} className="px-8 sm:px-10">
-      <form noValidate method="post" onSubmit={onSubmit} className="grid gap-6">
-        <Field invalid={!!errors.email} className="gap-2">
+    <FieldTrace targets={Object.keys(errors)} className="px-0">
+      <form noValidate method="post" onSubmit={onSubmit} className="grid gap-5">
+        <Field invalid={!!errors.email} className="gap-2 px-5">
           <FieldLabel htmlFor="email">Email address</FieldLabel>
           <FieldControl
             {...register("email")}
             id="email"
             type="email"
-            className="h-11"
-            placeholder="you@school.edu"
+            className="h-10"
+            placeholder="abhishek@school.edu.np"
             autoComplete="username"
             required
             data-trace-target="email"
@@ -34,7 +34,7 @@ export function LoginForm() {
           </FieldError>
         </Field>
 
-        <Field invalid={!!errors.password} className="gap-2">
+        <Field invalid={!!errors.password} className="gap-2 px-5">
           <FieldLabel htmlFor="password">Password</FieldLabel>
           <PasswordInput
             {...register("password")}
@@ -50,16 +50,18 @@ export function LoginForm() {
           </FieldError>
         </Field>
 
-        <SmoothButton
-          type="submit"
-          data-trace-origin=""
-          variant="candy"
-          color="neutral"
-          size="lg"
-          className="h-12 w-full font-semibold"
-        >
-          Sign in
-        </SmoothButton>
+        <div className="rounded-b-2xl border-t bg-muted/40 p-5">
+          <SmoothButton
+            type="submit"
+            data-trace-origin=""
+            variant="candy"
+            color="neutral"
+            size="lg"
+            className="h-10 w-full text-sm font-medium"
+          >
+            Sign in
+          </SmoothButton>
+        </div>
       </form>
     </FieldTrace>
   );

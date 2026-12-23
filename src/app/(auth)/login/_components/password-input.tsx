@@ -13,14 +13,14 @@ export function PasswordInput(props: Omit<FieldControlProps, "type">) {
       <FieldControl
         {...props}
         type={visible ? "text" : "password"}
-        className="h-11 pr-12"
+        className="h-10 pr-12"
       />
 
       <button
         type="button"
         aria-label={visible ? "Hide password" : "Show password"}
         onClick={() => setVisible((current) => !current)}
-        className="absolute inset-y-0 right-0 grid w-12 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-ring"
+        className="absolute inset-y-0 right-0 grid w-10 cursor-pointer place-items-center rounded-lg text-muted-foreground hover:text-foreground focus-visible:outline-ring"
       >
         <Icon size={18} aria-hidden />
       </button>

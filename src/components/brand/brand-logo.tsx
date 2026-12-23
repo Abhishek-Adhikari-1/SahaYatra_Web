@@ -8,7 +8,7 @@ export function BrandLogo() {
         alt=""
         width={48}
         height={48}
-        className="size-12 rounded-lg object-contain dark:bg-white dark:p-1"
+        className="size-12 rounded-lg object-contain"
       />
       SahaYatra
     </div>

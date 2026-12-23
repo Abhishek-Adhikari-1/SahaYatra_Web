@@ -4,6 +4,10 @@
 
 @theme inline {
   --font-sans: var(--font-public-sans);
+  --radius-md: 0.36rem;
+  --radius-lg: 0.45rem;
+  --radius-xl: 0.63rem;
+  --radius-2xl: 0.81rem;
 }
 
 /* SmoothButton also reads these colors directly through CSS variables. */
