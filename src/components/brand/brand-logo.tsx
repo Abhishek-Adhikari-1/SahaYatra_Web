@@ -10,7 +10,7 @@ export function BrandLogo() {
         height={48}
         className="size-12 rounded-lg object-contain"
       />
-      SahaYatra
+      <span data-scan>SahaYatra</span>
     </div>
   );
 }

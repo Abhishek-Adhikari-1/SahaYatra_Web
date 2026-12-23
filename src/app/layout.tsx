@@ -1,3 +1,4 @@
+import { PageReveal } from "@/components/page-reveal";
 import { AuthProvider } from "@/providers/auth-provider";
 import Toaster from "@/components/smoothui/toast";
 import { ThemeProvider } from "@/providers/theme-provider";
@@ -25,7 +26,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
           <Toaster>
-            <AuthProvider>{children}</AuthProvider>
+            <AuthProvider>
+              <PageReveal>{children}</PageReveal>
+            </AuthProvider>
           </Toaster>
         </ThemeProvider>
       </body>
