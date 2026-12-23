@@ -11,7 +11,7 @@ import {
   TriangleAlert,
 } from "lucide-react";
 import { motion, useReducedMotion } from "motion/react";
-import type { ComponentProps, ReactNode } from "react";
+import { useSyncExternalStore, type ComponentProps, type ReactNode } from "react";
 import { SPRING_DEFAULT } from "@/components/smoothui/lib/animation";
 import styles from "./toast.module.css";
 
@@ -261,8 +261,24 @@ export const ToastClose = ({
   </ToastPrimitive.Close>
 );
 
+const DEFAULT_TIMEOUT = 5000;
+
+function subscribeToFocus(update: () => void) {
+  window.addEventListener("focus", update);
+  window.addEventListener("blur", update);
+  return () => {
+    window.removeEventListener("focus", update);
+    window.removeEventListener("blur", update);
+  };
+}
+
 /** Renders every active toast from the nearest provider. */
-export const ToastList = () => {
+export const ToastList = ({ timeout = DEFAULT_TIMEOUT }: { timeout?: number }) => {
+  const focused = useSyncExternalStore(
+    subscribeToFocus,
+    () => document.hasFocus(),
+    () => true,
+  );
   const { toasts } = useToastManager();
 
   return toasts.map((item) => (
@@ -275,6 +291,24 @@ export const ToastList = () => {
           <ToastAction />
         </div>
         <ToastClose />
+        {item.type !== "loading" && (item.timeout ?? timeout) > 0 && (
+          <svg
+            aria-hidden="true"
+            className={styles.timer}
+            data-paused={!focused || undefined}
+          >
+            <rect
+              width="100%"
+              height="100%"
+              pathLength="1"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeDasharray="1 1"
+              style={{ animationDuration: `${item.timeout ?? timeout}ms` }}
+            />
+          </svg>
+        )}
       </ToastContent>
     </ToastRoot>
   ));
@@ -288,7 +322,7 @@ export default function Toaster({
   children,
   className,
   limit = 3,
-  timeout,
+  timeout = DEFAULT_TIMEOUT,
   toastManager: manager,
 }: ToasterProps) {
   return (
@@ -300,7 +334,7 @@ export default function Toaster({
       {children}
       <ToastPrimitive.Portal>
         <ToastViewport className={className}>
-          <ToastList />
+          <ToastList timeout={timeout} />
         </ToastViewport>
       </ToastPrimitive.Portal>
     </ToastPrimitive.Provider>

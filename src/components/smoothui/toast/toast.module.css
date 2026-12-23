@@ -36,3 +36,53 @@
     transition: none;
   }
 }
+
+/* A normalized perimeter keeps the duration independent of the toast size. */
+@keyframes countdown {
+  to {
+    stroke-dashoffset: -1;
+  }
+}
+
+.timer {
+  position: absolute;
+  inset: -0.5px;
+  width: calc(100% + 1px);
+  height: calc(100% + 1px);
+  overflow: visible;
+  pointer-events: none;
+  color: var(--color-muted-foreground);
+  filter: drop-shadow(0 0 3px color-mix(in srgb, currentColor 30%, transparent));
+}
+
+.timer rect {
+  rx: calc(var(--radius-lg) - 0.5px);
+  animation: countdown linear forwards;
+}
+
+.card[data-type="error"] .timer {
+  color: var(--color-destructive);
+}
+
+.card[data-type="success"] .timer {
+  color: var(--color-green);
+}
+
+.card[data-type="warning"] .timer {
+  color: var(--color-amber);
+}
+
+.card[data-type="info"] .timer {
+  color: var(--color-blue);
+}
+
+.card[data-expanded] .timer rect,
+.timer[data-paused] rect {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timer rect {
+    animation-timing-function: steps(5);
+  }
+}

@@ -22,4 +22,4 @@ The dashboard eliminates the need for complex spreadsheets by providing a visual
 
 ### Part of the SahaYatra Ecosystem
 - 📱 [Mobile App (Flutter)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Flutter.git)
-- ⚙️ [Backend API (Bun)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Backend.git)
+- ⚙️ [Backend API (NestJS)](https://github.com/Abhishek-Adhikari-1/SahaYatra_Backend.git)
