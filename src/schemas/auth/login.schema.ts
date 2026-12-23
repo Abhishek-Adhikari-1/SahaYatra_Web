@@ -18,16 +18,20 @@ export const loginSchema = z.object({
 
 export type LoginFormValues = z.infer<typeof loginSchema>;
 
+export const authUserSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  email: z.string(),
+  role: z.string(),
+  schoolId: z.string().optional(),
+});
+
+export type AuthUser = z.infer<typeof authUserSchema>;
+
 export const loginResponseSchema = z.object({
   statusCode: z.literal(200),
   data: z.object({
     expiresIn: z.number(),
-    user: z.object({
-      id: z.string(),
-      name: z.string(),
-      email: z.string(),
-      role: z.string(),
-      schoolId: z.string().optional(),
-    }),
+    user: authUserSchema,
   }),
 });

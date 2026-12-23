@@ -11,19 +11,7 @@ import { useLoginForm } from "@/hooks/use-login-form";
 import { PasswordInput } from "./password-input";
 
 export function LoginForm() {
-  const { register, errors, onSubmit, isSubmitting, signedInEmail } =
-    useLoginForm();
-
-  if (signedInEmail) {
-    return (
-      <div role="status" className="px-5 pb-5">
-        <h1 className="text-2xl font-semibold tracking-tight">Signed in</h1>
-        <p className="mt-1 break-all text-sm text-muted-foreground">
-          {signedInEmail}
-        </p>
-      </div>
-    );
-  }
+  const { register, errors, onSubmit, isSubmitting } = useLoginForm();
 
   return (
     <>

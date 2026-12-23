@@ -1,3 +1,4 @@
+import { AuthProvider } from "@/providers/auth-provider";
 import Toaster from "@/components/smoothui/toast";
 import { ThemeProvider } from "@/providers/theme-provider";
 import type { Metadata } from "next";
@@ -23,7 +24,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="min-h-full flex flex-col">
         <ThemeProvider>
-          <Toaster>{children}</Toaster>
+          <Toaster>
+            <AuthProvider>{children}</AuthProvider>
+          </Toaster>
         </ThemeProvider>
       </body>
     </html>

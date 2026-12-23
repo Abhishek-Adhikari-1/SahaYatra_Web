@@ -1,13 +1,25 @@
 "use client";
 
+import { useRef } from "react";
+import DotCurrent from "@/components/smoothui/dot-current";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { ThemeSwitcher } from "@/components/theme/theme-switcher";
+import { useAuth } from "@/hooks/use-auth";
+import { SignedIn } from "./_components/signed-in";
 import { LoginForm } from "./_components/login-form";
 
 export default function LoginPage() {
+  const backgroundRef = useRef<HTMLElement>(null);
+  const { checking, user, unavailable } = useAuth();
+
   return (
-    <main className="relative grid min-h-svh place-items-center bg-muted/40 dark:bg-[#0F0F12] px-3 py-24">
-      <title>Sign in | SahaYatra</title>
+    <main ref={backgroundRef} className="relative isolate grid min-h-svh place-items-center bg-muted/40 dark:bg-[#0F0F12] px-3 py-24">
+      <title>{user ? "Signed in | SahaYatra" : "Sign in | SahaYatra"}</title>
+      <DotCurrent
+        aria-hidden="true"
+        className="pointer-events-none absolute! inset-0 -z-10"
+        interactionRef={backgroundRef}
+      />
       <div className="absolute top-4 right-4">
         <ThemeSwitcher />
       </div>
@@ -16,7 +28,22 @@ export default function LoginPage() {
         <div className="p-5">
           <BrandLogo />
         </div>
-        <LoginForm />
+        {checking ? (
+          <p role="status" className="px-5 pb-5 text-sm text-muted-foreground">
+            Checking your session…
+          </p>
+        ) : user ? (
+          <SignedIn />
+        ) : (
+          <>
+            {unavailable && (
+              <p role="alert" className="px-5 pb-4 text-sm text-destructive">
+                Could not check your session. Reload to retry or sign in again.
+              </p>
+            )}
+            <LoginForm />
+          </>
+        )}
       </section>
     </main>
   );
