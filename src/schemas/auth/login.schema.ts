@@ -22,7 +22,7 @@ export const authUserSchema = z.object({
   id: z.string(),
   name: z.string(),
   email: z.string(),
-  role: z.string(),
+  role: z.enum(["platform_admin", "super_admin", "admin", "viewer"]),
   schoolId: z.string().optional(),
 });
 
