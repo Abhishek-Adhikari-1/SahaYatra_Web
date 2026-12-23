@@ -1,14 +1,13 @@
+import { ThemeSwitcher } from "@/components/theme/theme-switcher";
 import { Mail } from "lucide-react";
 import FloatInput from "@/components/smoothui/float-input";
-
-export const metadata = {
-  title: "Floating input preview | SahaYatra",
-  description: "Try the SmoothUI floating label on an email field.",
-};
 
 export default function Home() {
   return (
     <main className="grid flex-1 place-items-center px-6 py-12">
+      <div className="absolute top-4 right-4">
+        <ThemeSwitcher />
+      </div>
       <div className="w-full max-w-sm">
         <p className="text-sm font-medium text-muted-foreground">SmoothUI</p>
         <h1 className="mt-1 mb-8 text-3xl font-semibold tracking-tight">
