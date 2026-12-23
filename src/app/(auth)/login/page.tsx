@@ -13,18 +13,23 @@ export default function LoginPage() {
   const { checking, user, unavailable } = useAuth();
 
   return (
-    <main ref={backgroundRef} className="relative isolate grid min-h-svh place-items-center bg-muted/40 dark:bg-[#0F0F12] px-3 py-24">
+    <main
+      ref={backgroundRef}
+      className="relative isolate grid min-h-svh place-items-center bg-muted/40 dark:bg-[#0F0F12] px-3 py-24"
+    >
       <title>{user ? "Signed in | SahaYatra" : "Sign in | SahaYatra"}</title>
       <DotCurrent
         aria-hidden="true"
         className="pointer-events-none absolute! inset-0 -z-10"
         interactionRef={backgroundRef}
+        // spacing={15}
+        influence={200}
       />
       <div className="absolute top-4 right-4">
         <ThemeSwitcher />
       </div>
 
-      <section className="w-full max-w-96 rounded-2xl border border-foreground/5 bg-card text-card-foreground shadow-sm">
+      <section className="w-full max-w-96 rounded-2xl border border-foreground/5 bg-card text-card-foreground shadow-xs">
         <div className="p-5">
           <BrandLogo />
         </div>

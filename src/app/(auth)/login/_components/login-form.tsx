@@ -26,7 +26,12 @@ export function LoginForm() {
         marker="chevron"
         className="px-0"
       >
-        <form noValidate method="post" onSubmit={onSubmit} className="grid gap-5">
+        <form
+          noValidate
+          method="post"
+          onSubmit={onSubmit}
+          className="grid gap-5"
+        >
           <Field invalid={!!errors.email} className="gap-2 px-5">
             <FieldLabel htmlFor="email">Email address</FieldLabel>
             <FieldControl

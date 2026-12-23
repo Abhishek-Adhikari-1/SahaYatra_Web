@@ -2,7 +2,10 @@
 
 import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
-import { FieldControl, type FieldControlProps } from "@/components/smoothui/field";
+import {
+  FieldControl,
+  type FieldControlProps,
+} from "@/components/smoothui/field";
 
 export function PasswordInput(props: Omit<FieldControlProps, "type">) {
   const [visible, setVisible] = useState(false);
