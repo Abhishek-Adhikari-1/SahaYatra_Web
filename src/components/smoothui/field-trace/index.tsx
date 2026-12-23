@@ -7,6 +7,7 @@ import { DURATION, DURATION_INSTANT, EASE_OUT } from "@/components/smoothui/lib/
 export interface FieldTraceProps {
   children: ReactNode;
   className?: string;
+  marker?: "circle" | "chevron";
   /** Identifiers corresponding to data-trace-target on invalid fields. */
   targets: readonly string[];
 }
@@ -16,11 +17,13 @@ interface Route {
   path: string;
   x: number;
   y: number;
+  direction: number;
 }
 
 export default function FieldTrace({
   children,
   className,
+  marker = "circle",
   targets,
 }: FieldTraceProps) {
   const panel = useRef<HTMLDivElement>(null);
@@ -55,6 +58,7 @@ export default function FieldTrace({
               path: `M${sx},${sy} C${sx + bend},${sy} ${ex + bend},${ey} ${ex},${ey}`,
               x: ex,
               y: ey,
+              direction,
             },
           ];
         }),
@@ -80,7 +84,7 @@ export default function FieldTrace({
         data-trace-routes=""
       >
         <AnimatePresence initial={false}>
-          {routes.map(({ id, path, x, y }) => (
+          {routes.map(({ id, path, x, y, direction }) => (
             <motion.g
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -98,20 +102,31 @@ export default function FieldTrace({
                 strokeWidth="1.25"
                 transition={transition}
               />
-              <motion.circle
+              <motion.g
+                transform={`translate(${x} ${y})`}
                 animate={{ opacity: 1 }}
-                cx={x}
-                cy={y}
-                fill="currentColor"
                 initial={reduced ? false : { opacity: 0 }}
-                r={2}
                 exit={{ opacity: 0 }}
                 transition={
                   reduced
                     ? DURATION_INSTANT
                     : { delay: DURATION.default, duration: DURATION.fast }
                 }
-              />
+              >
+                {marker === "chevron" ? (
+                  <path
+                    d="M4 -4 L0 0 L4 4"
+                    transform={`scale(${direction} 1)`}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    strokeWidth="1.5"
+                  />
+                ) : (
+                  <circle r={2} fill="currentColor" />
+                )}
+              </motion.g>
             </motion.g>
           ))}
         </AnimatePresence>

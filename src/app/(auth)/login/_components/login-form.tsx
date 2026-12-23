@@ -14,7 +14,7 @@ export function LoginForm() {
   const { register, errors, onSubmit } = useLoginForm();
 
   return (
-    <FieldTrace targets={Object.keys(errors)} className="px-0">
+    <FieldTrace targets={Object.keys(errors)} marker="chevron" className="px-0">
       <form noValidate method="post" onSubmit={onSubmit} className="grid gap-5">
         <Field invalid={!!errors.email} className="gap-2 px-5">
           <FieldLabel htmlFor="email">Email address</FieldLabel>
