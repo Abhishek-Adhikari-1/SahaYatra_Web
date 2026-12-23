@@ -5,6 +5,7 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { loginSchema, type LoginFormValues } from "@/schemas/auth/login.schema";
 import { login } from "@/services/auth/login";
+import { toast } from "@/components/smoothui/toast";
 
 export function useLoginForm() {
   const [signedInEmail, setSignedInEmail] = useState<string>();
@@ -12,7 +13,6 @@ export function useLoginForm() {
     register,
     handleSubmit,
     reset,
-    setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
@@ -23,15 +23,13 @@ export function useLoginForm() {
     try {
       const result = await login(values);
       if (!result.session) {
-        setError("root.server", { message: result.error });
+        toast.error(result.error);
         return;
       }
       reset();
       setSignedInEmail(result.session.user.email);
     } catch {
-      setError("root.server", {
-        message: "Could not reach the sign-in service. Please try again.",
-      });
+      toast.error("Could not reach the sign-in service. Please try again.");
     }
   });
 

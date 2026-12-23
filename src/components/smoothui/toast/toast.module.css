@@ -1,0 +1,38 @@
+.card {
+  --gap: 0.625rem;
+  z-index: calc(100 - var(--toast-index));
+  bottom: calc(var(--toast-index) * var(--gap));
+  height: var(--toast-frontmost-height, auto);
+  transform-origin: top center;
+  scale: calc(1 - var(--toast-index) * 0.05);
+  transition: bottom 220ms ease-out, scale 220ms ease-out, height 220ms ease-out;
+}
+
+.card[data-expanded] {
+  bottom: calc(var(--toast-offset-y) + var(--toast-index) * var(--gap));
+  height: var(--toast-height, auto);
+  scale: 1;
+}
+
+/* Keep the stack open while the pointer crosses the gaps between cards. */
+.card[data-expanded]::after {
+  content: "";
+  position: absolute;
+  inset: 100% 0 auto;
+  height: calc(var(--gap) + 2px);
+}
+
+.card [data-behind]:not([data-expanded]) {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.card[data-limited] {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+}

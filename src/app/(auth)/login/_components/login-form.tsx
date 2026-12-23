@@ -34,7 +34,7 @@ export function LoginForm() {
         </p>
       </header>
       <FieldTrace
-        targets={Object.keys(errors).filter((key) => key !== "root")}
+        targets={Object.keys(errors)}
         marker="chevron"
         className="px-0"
       >
@@ -76,11 +76,6 @@ export function LoginForm() {
           </Field>
 
           <div className="rounded-b-2xl border-t bg-muted/40 p-5">
-            {errors.root?.server && (
-              <p role="alert" className="mb-3 text-sm text-destructive">
-                {errors.root.server.message}
-              </p>
-            )}
             <SmoothButton
               type="submit"
               loading={isSubmitting}
